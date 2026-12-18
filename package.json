@@ -12,7 +12,6 @@
     "@astrojs/react": "^4.3.0",
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.4.1",
-    "@cloudflare/stream-react": "^1.9.3",
     "@iconify-json/fa6-solid": "^1.2.3",
     "@octokit/request": "^10.0.2",
     "@types/react": "^19.1.6",

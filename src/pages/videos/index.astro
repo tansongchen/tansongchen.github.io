@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import CollectionLayout from "../../layouts/CollectionLayout.astro";
 import { type Video, yymmdd, slugify } from "../..";
-import { Stream } from "@cloudflare/stream-react";
 import Introduction from "../../components/Introduction.astro";
 import { preprocessVideo } from "../../content/config";
 
@@ -23,9 +22,7 @@ const nodes: Video[] = await Promise.all(videos.map(preprocessVideo));
               <a href={slugify(name)}>{name}</a>
             </h2>
             <p>{yymmdd(date)}</p>
-            <div>
-              <Stream controls src={uid} client:only />
-            </div>
+            <video controls playsinline preload="metadata" style="width: 100%" src={`https://videos.tansongchen.com/${uid}.mp4`}></video>
           </article>
         );
       })

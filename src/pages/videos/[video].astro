@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import EntryLayout from "../../layouts/EntryLayout.astro";
 import { slugify } from "../..";
-import { Stream } from "@cloudflare/stream-react";
 import { preprocessVideo } from "../../content/config";
 
 export async function getStaticPaths() {
@@ -21,9 +20,7 @@ const video = await preprocessVideo(contents[0]!);
 <EntryLayout collection="videos" {...video}>
   <section class="section e-content">
     <article class="container is-max-desktop">
-      <div>
-        <Stream controls src={video.uid} client:only />
-      </div>
+      <video controls playsinline preload="metadata" style="width: 100%" src={`https://videos.tansongchen.com/${video.uid}.mp4`}></video>
     </article>
   </section>
 </EntryLayout>
