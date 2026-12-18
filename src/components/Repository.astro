@@ -8,13 +8,18 @@ export interface Props {
 }
 
 const { owner, repo } = Astro.props;
-const data = await request("GET /repos/{owner}/{repo}", {
-  owner,
-  repo,
-  headers: {
-    authorization: `token ${import.meta.env.GITHUB_PAT}`,
-  },
-}).then((res) => res.data);
+const token = import.meta.env.GITHUB_PAT;
+const fetchRepo = (pat?: string) =>
+  request("GET /repos/{owner}/{repo}", {
+    owner,
+    repo,
+    headers: pat ? { authorization: `token ${pat}` } : {},
+  });
+const { data } = await fetchRepo(token).catch((error) => {
+  // These repositories are public even if the build token has expired.
+  if (token && error.status === 401) return fetchRepo();
+  throw error;
+});
 const {
   stargazers_count,
   forks_count,

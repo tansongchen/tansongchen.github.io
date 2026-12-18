@@ -22,7 +22,7 @@ const nodes: Video[] = await Promise.all(videos.map(preprocessVideo));
               <a href={slugify(name)}>{name}</a>
             </h2>
             <p>{yymmdd(date)}</p>
-            <video controls playsinline preload="metadata" style="width: 100%" src={`https://videos.tansongchen.com/${uid}.mp4`}></video>
+            <video controls playsinline preload="metadata" style="width: 100%" src={`https://video.tansongchen.com/${uid}.mp4`}></video>
           </article>
         );
       })
